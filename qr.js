@@ -214,13 +214,17 @@
     for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
     const fmt = ((fmtData << 10) | rem) ^ 0x5412;
 
-    for (let i = 0; i <= 5; i++) mod[8][i] = (fmt >> i) & 1;
-    mod[8][7] = (fmt >> 6) & 1;
-    mod[8][8] = (fmt >> 7) & 1;
-    mod[7][8] = (fmt >> 8) & 1;
-    for (let i = 9; i < 15; i++) mod[14 - i][8] = (fmt >> i) & 1;
-    for (let i = 0; i < 8; i++) mod[size - 1 - i][8] = (fmt >> i) & 1;
-    for (let i = 8; i < 15; i++) mod[8][size - 15 + i] = (fmt >> i) & 1;
+    // Bit 14 -> (8,0)... bit 0 -> (0,8) per ISO/IEC 18004
+    const fbit = (idx) => (fmt >> (14 - idx)) & 1;
+    // Around top-left finder
+    const tlCoords = [
+      [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+      [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8],
+    ];
+    for (let i = 0; i < 15; i++) mod[tlCoords[i][0]][tlCoords[i][1]] = fbit(i);
+    // Split between bottom-left (bits 0..6 => fbit(14..8) top-to-bottom? No: bottom-up bit 14..8)
+    for (let i = 0; i < 7; i++) mod[size - 1 - i][8] = fbit(i);
+    for (let i = 0; i < 8; i++) mod[8][size - 8 + i] = fbit(7 + i);
 
     return mod;
   }
@@ -228,7 +232,7 @@
   function toSVG(text) {
     const m = makeMatrix(text);
     const n = m.length;
-    const quiet = 2;
+    const quiet = 4;
     const dim = n + quiet * 2;
     const paths = [];
     for (let r = 0; r < n; r++) {
