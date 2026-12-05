@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AIoT 市場發展焦點小組會議 · 活動影像檔案</title>
+  <meta name="description" content="2026年12月4日 香港城市大學 劉鳴煒學術樓 7-208 活動高清相冊">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIoT 市場發展焦點小組會議 · 活動相冊">
+  <meta property="og:description" content="2026年12月4日 · 香港城市大學 劉鳴煒學術樓 7-208 · 199張活動高清影像">
+  <meta property="og:url" content="https://zgj790991-rgb.github.io/aiot-cityu-20261204/">
+  <meta property="og:image" content="https://zgj790991-rgb.github.io/aiot-cityu-20261204/media/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Access Code Gate (4-digit passcode, auto-unlocks with #k=1204 or localStorage) -->
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+    <div class="gate-panel">
+      <div class="gate-brand" data-i18n="brandShort">AIoT 焦點小組</div>
+      <h2 id="gate-title" class="gate-title" data-i18n="gateTitle">活動相冊訪問驗證</h2>
+      <p class="gate-desc" data-i18n="gateDesc">請輸入 4 位活動訪問口令以瀏覽及儲存高清照片</p>
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <input
+          id="gate-input"
+          class="gate-input"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="4"
+          placeholder="••••"
+          aria-label="Access code"
+          required
+        >
+        <button type="submit" class="btn-primary gate-submit" data-i18n="gateUnlock">進入相冊</button>
+      </form>
+      <p id="gate-error" class="gate-error" role="alert" hidden data-i18n="gateError">口令不正確，請重新輸入</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation (bleeds transparently over hero, turns frosted white on scroll) -->
+  <header id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="wordmark" data-i18n="brandShort">AIoT 焦點小組</a>
+      <nav class="topbar-actions" aria-label="Gallery utilities">
+        <button type="button" id="btn-slideshow" class="nav-action" data-i18n="navSlideshow">投屏</button>
+        <button type="button" id="btn-qr" class="nav-action" data-i18n="navShare">二維碼</button>
+        <button type="button" id="btn-lang" class="nav-action nav-lang" aria-label="Switch language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-bleed photographic hero bleeding to y=0 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero-media"
+        src="media/hero.webp"
+        alt="AIoT Market Development Focus Group at CityUHK"
+        fetchpriority="high"
+        decoding="async"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 id="hero-title" class="hero-title" data-i18n="eventTitle">AIoT 市場發展焦點小組會議</h1>
+        <p class="hero-subtitle" data-i18n="eventMeta">2026年12月4日 · 香港城市大學 劉鳴煒學術樓 7-208 · 印尼及泰國市場專場</p>
+        <a href="#gallery" class="btn-primary hero-cta" data-i18n="heroCta">瀏覽精選照片</a>
+      </div>
+    </section>
+
+    <!-- Gallery Workspace -->
+    <section id="gallery" class="workspace" aria-label="Event photo gallery">
+      <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="Photo views">
+          <button type="button" role="tab" class="seg-btn is-active" data-view="highlights" aria-selected="true">
+            <span data-i18n="tabHighlights">精選</span>
+            <span class="seg-count" id="count-highlights">37</span>
+          </button>
+          <button type="button" role="tab" class="seg-btn" data-view="all" aria-selected="false">
+            <span data-i18n="tabAll">全部</span>
+            <span class="seg-count" id="count-all">199</span>
+          </button>
+          <button type="button" role="tab" class="seg-btn" data-view="venue" aria-selected="false">
+            <span data-i18n="tabVenue">全場</span>
+            <span class="seg-count" id="count-venue">53</span>
+          </button>
+          <button type="button" role="tab" class="seg-btn" data-view="saved" aria-selected="false">
+            <span data-i18n="tabSaved">已收藏</span>
+            <span class="seg-count" id="count-saved">0</span>
+          </button>
+        </div>
+        <div class="toolbar-status" id="toolbar-status"></div>
+      </div>
+
+      <!-- Find by Guest Avatar Strip -->
+      <div class="people-block" aria-label="Filter by guest">
+        <div class="people-header">
+          <h2 class="people-heading" data-i18n="peopleHeading">按嘉賓篩選</h2>
+          <button type="button" id="btn-clear-person" class="link-reset" hidden data-i18n="clearPerson">顯示全部嘉賓</button>
+        </div>
+        <div id="people-strip" class="people-strip" role="radiogroup" aria-label="Guests"></div>
+      </div>
+
+      <!-- Balanced Masonry Grid -->
+      <div id="masonry" class="masonry" aria-live="polite"></div>
+
+      <!-- Empty State (only shown when Saved tab has 0 picks) -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title" data-i18n="emptySavedTitle">暫未收藏任何照片</p>
+        <p class="empty-desc" data-i18n="emptySavedDesc">點開任意照片後點擊心形按鈕，即可整理專屬精選清單。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span data-i18n="footerLeft">香港城市大學 劉鳴煒學術樓 7-208 · 2026年12月4日</span>
+      <span data-i18n="footerRight">高清原圖供參會嘉賓留念分享</span>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox & Slideshow Cinema -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lb-top">
+      <div class="lb-counter" id="lb-counter">1 / 37</div>
+      <div class="lb-top-right">
+        <button type="button" id="lb-autoplay" class="lb-icon-btn" data-i18n="lbPlay">自動播放</button>
+        <button type="button" id="lb-close" class="lb-icon-btn lb-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <div id="lb-stage" class="lb-stage">
+      <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure">
+        <img id="lb-img" class="lb-img" src="" alt="Selected event photograph">
+      </figure>
+      <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Next photo">›</button>
+    </div>
+
+    <div class="lb-bottom">
+      <div class="lb-meta">
+        <span id="lb-filename" class="lb-filename"></span>
+        <span id="lb-time" class="lb-time"></span>
+      </div>
+      <div class="lb-actions">
+        <button type="button" id="lb-fav" class="lb-btn-secondary" aria-pressed="false">
+          <span class="heart-glyph" aria-hidden="true">♡</span>
+          <span id="lb-fav-label" data-i18n="lbSavePick">收藏</span>
+        </button>
+        <button type="button" id="lb-download" class="btn-primary lb-download" data-i18n="lbDownload">儲存高清原圖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Share & Poster Modal -->
+  <div id="qr-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qr-title" hidden>
+    <div class="modal-backdrop" id="qr-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="qr-title" class="modal-title" data-i18n="qrTitle">分享活動相冊</h2>
+        <button type="button" id="qr-close" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="qr-box">
+        <div id="qr-svg-wrap" class="qr-svg-wrap" aria-label="QR Code"></div>
+        <p class="qr-caption" id="qr-caption"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-copy-link" class="lb-btn-secondary modal-btn" data-i18n="copyLink">複製連結</button>
+        <button type="button" id="btn-poster" class="btn-primary modal-btn" data-i18n="downloadPoster">儲存分享海報</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
