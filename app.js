@@ -1,7 +1,7 @@
 /* AIoT Market Development Focus Group · Bespoke Bilingual Photo Archive */
 (function () {
-  // Set PASSCODE to "" if you want open access without a 4-digit passcode.
-  const PASSCODE = "1204";
+  // Open direct access (no passcode gate)
+  const PASSCODE = "";
   const STORAGE_UNLOCK_KEY = "aiot_gallery_unlocked_20261204";
   const STORAGE_SAVED_KEY = "aiot_gallery_saved_20261204";
   const STORAGE_LANG_KEY = "aiot_gallery_lang_20261204";
