@@ -20,6 +20,7 @@
       tabVenue: "全場",
       tabSaved: "已收藏",
       peopleHeading: "按嘉賓篩選",
+      officialHeading: "官方合照與領袖留影",
       clearPerson: "顯示全部嘉賓",
       allGuests: "全部",
       emptySavedTitle: "暫未收藏任何照片",
@@ -60,6 +61,7 @@
       tabVenue: "Venue",
       tabSaved: "Saved",
       peopleHeading: "Filter by Guest",
+      officialHeading: "Official Group & Leadership",
       clearPerson: "Show all guests",
       allGuests: "All",
       emptySavedTitle: "No saved photos yet",
@@ -118,6 +120,9 @@
     status: document.getElementById("toolbar-status"),
     peopleStrip: document.getElementById("people-strip"),
     btnClearPerson: document.getElementById("btn-clear-person"),
+    officialShowcase: document.getElementById("official-showcase"),
+    officialPano: document.getElementById("official-pano"),
+    officialTriptych: document.getElementById("official-triptych"),
     masonry: document.getElementById("masonry"),
     emptyState: document.getElementById("empty-state"),
     lightbox: document.getElementById("lightbox"),
@@ -231,9 +236,14 @@
     } else if (state.view === "saved") {
       list = list.filter((p) => state.saved.has(p.id));
     }
-    // Core picks first when browsing Highlights without person filter
-    if (state.view === "highlights" && !state.personId) {
-      list = [...list].sort((a, b) => Number(b.core) - Number(a.core) || a.idx - b.idx);
+    // Official photos first, then core picks first when browsing Highlights without person filter
+    if (!state.personId && (state.view === "highlights" || state.view === "all")) {
+      list = [...list].sort(
+        (a, b) =>
+          Number(Boolean(b.official)) - Number(Boolean(a.official)) ||
+          (state.view === "highlights" ? Number(b.core) - Number(a.core) : 0) ||
+          a.idx - b.idx
+      );
     }
     return list;
   }
@@ -308,6 +318,44 @@
     return 4;
   }
 
+  function createPhotoTile(photo, filteredIdx, eager = false) {
+    const tile = document.createElement("div");
+    tile.className = "photo-tile";
+    tile.style.aspectRatio = `${photo.w} / ${photo.h}`;
+    tile.setAttribute("role", "button");
+    tile.setAttribute("tabindex", "0");
+    const label = state.lang === "zh" ? (photo.altZh || `活動照片 ${filteredIdx + 1}`) : (photo.altEn || `Event photo ${filteredIdx + 1}`);
+    tile.setAttribute("aria-label", label);
+
+    const img = document.createElement("img");
+    img.src = photo.thumb;
+    img.alt = label;
+    img.loading = eager ? "eager" : "lazy";
+    img.decoding = "async";
+    tile.appendChild(img);
+
+    const heart = document.createElement("button");
+    heart.type = "button";
+    const isSaved = state.saved.has(photo.id);
+    heart.className = "tile-heart" + (isSaved ? " is-saved" : "");
+    heart.textContent = isSaved ? "♥" : "♡";
+    heart.setAttribute("aria-label", isSaved ? "Remove from saved" : "Save photo");
+    heart.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleSave(photo.id, heart);
+    });
+    tile.appendChild(heart);
+
+    tile.addEventListener("click", () => openLightbox(filteredIdx));
+    tile.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(filteredIdx);
+      }
+    });
+    return tile;
+  }
+
   function renderMasonry() {
     state.filtered = computeFiltered();
     updateStatus();
@@ -315,12 +363,41 @@
     const cols = getColCount();
     state.colCount = cols;
     el.masonry.innerHTML = "";
+    el.officialPano.innerHTML = "";
+    el.officialTriptych.innerHTML = "";
 
     if (state.filtered.length === 0) {
+      el.officialShowcase.hidden = true;
       el.emptyState.hidden = false;
       return;
     }
     el.emptyState.hidden = true;
+
+    // Show dedicated architectural showcase for the 4 official photos on main views
+    const showOfficialBanner =
+      !state.personId && (state.view === "highlights" || state.view === "all");
+    const officialIndices = new Set();
+
+    if (showOfficialBanner) {
+      const slots = {};
+      state.filtered.forEach((p, i) => {
+        if (p.official) {
+          slots[p.official] = { photo: p, idx: i };
+          officialIndices.add(i);
+        }
+      });
+      if (slots.pano) {
+        el.officialPano.appendChild(createPhotoTile(slots.pano.photo, slots.pano.idx, true));
+      }
+      ["left", "center", "right"].forEach((k) => {
+        if (slots[k]) {
+          el.officialTriptych.appendChild(createPhotoTile(slots[k].photo, slots[k].idx, true));
+        }
+      });
+      el.officialShowcase.hidden = officialIndices.size === 0;
+    } else {
+      el.officialShowcase.hidden = true;
+    }
 
     const colEls = [];
     const colHeights = new Array(cols).fill(0);
@@ -331,50 +408,16 @@
       el.masonry.appendChild(col);
     }
 
+    let masonryCount = 0;
     state.filtered.forEach((photo, idx) => {
-      // Shortest-column placement for crisp balanced masonry
+      if (officialIndices.has(idx)) return;
       let minIdx = 0;
       for (let i = 1; i < cols; i++) {
         if (colHeights[i] < colHeights[minIdx]) minIdx = i;
       }
-      const ratio = photo.h / photo.w;
-      colHeights[minIdx] += ratio;
-
-      const tile = document.createElement("div");
-      tile.className = "photo-tile";
-      tile.style.aspectRatio = `${photo.w} / ${photo.h}`;
-      tile.setAttribute("role", "button");
-      tile.setAttribute("tabindex", "0");
-      tile.setAttribute("aria-label", `Photo ${idx + 1}`);
-
-      const img = document.createElement("img");
-      img.src = photo.thumb;
-      img.alt = `Event photo ${photo.id}`;
-      img.loading = idx < 20 ? "eager" : "lazy";
-      img.decoding = "async";
-      tile.appendChild(img);
-
-      const heart = document.createElement("button");
-      heart.type = "button";
-      const isSaved = state.saved.has(photo.id);
-      heart.className = "tile-heart" + (isSaved ? " is-saved" : "");
-      heart.textContent = isSaved ? "♥" : "♡";
-      heart.setAttribute("aria-label", isSaved ? "Remove from saved" : "Save photo");
-      heart.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleSave(photo.id, heart);
-      });
-      tile.appendChild(heart);
-
-      tile.addEventListener("click", () => openLightbox(idx));
-      tile.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openLightbox(idx);
-        }
-      });
-
-      colEls[minIdx].appendChild(tile);
+      colHeights[minIdx] += photo.h / photo.w;
+      colEls[minIdx].appendChild(createPhotoTile(photo, idx, masonryCount < 16));
+      masonryCount++;
     });
   }
 
@@ -726,7 +769,7 @@
     bindEvents();
     applyLanguage();
     try {
-      const res = await fetch("data/gallery.json?v=2");
+      const res = await fetch("data/gallery.json?v=3");
       state.data = await res.json();
       updateCounts();
       refreshGallery();
