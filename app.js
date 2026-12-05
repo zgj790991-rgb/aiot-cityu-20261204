@@ -726,7 +726,7 @@
     bindEvents();
     applyLanguage();
     try {
-      const res = await fetch("data/gallery.json");
+      const res = await fetch("data/gallery.json?v=2");
       state.data = await res.json();
       updateCounts();
       refreshGallery();
